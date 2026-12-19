@@ -1,0 +1,10 @@
+#!/bin/sh
+# Pre-commit secret scan hook for Fasal Doctor.
+# Enable with: git config core.hooksPath .githooks
+
+if command -v gitleaks >/dev/null 2>&1; then
+  gitleaks protect --staged --config .gitleaks.toml --redact
+else
+  echo "Warning: gitleaks is not installed. Skipping secret scan."
+  echo "Install: https://github.com/gitleaks/gitleaks#installing"
+fi

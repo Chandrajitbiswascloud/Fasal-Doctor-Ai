@@ -1,0 +1,696 @@
+import { DiseaseKnowledgeEntry } from "@/types/knowledge";
+
+/**
+ * BCKV, ICAR & CIBRC Grounded West Bengal Agricultural Knowledge Repository
+ * Sources:
+ * 1. Bidhan Chandra Krishi Viswavidyalaya (BCKV) - "Krishi Projukti Sahayika (Package of Practices)"
+ * 2. ICAR Central Potato Research Institute (CPRI) & National Rice Research Institute (NRRI)
+ * 3. Central Insecticides Board & Registration Committee (CIBRC), Govt of India
+ */
+
+export const INITIAL_KNOWLEDGE_ENTRIES: DiseaseKnowledgeEntry[] = [
+  // 1. POTATO LATE BLIGHT
+  {
+    id: "kb-potato-late-blight",
+    cropId: "potato",
+    cropNameBn: "আলু",
+    cropNameEn: "Potato",
+    cropScientificName: "Solanum tuberosum",
+    susceptibleVarieties: ["কুফরি জ্যোতি (Kufri Jyoti)", "কুফri পোখরাজ (Kufri Pokhraj)"],
+    tolerantVarieties: ["কুফরি হিমাশৈল", "কুফরি গিরিধারী (Kufri Girdhari)", "কুফরি হিমালিনী"],
+    diseaseNameBn: "আলুর নাবি ধসা রোগ (Late Blight)",
+    diseaseNameEn: "Potato Late Blight",
+    pathogenScientificName: "Phytophthora infestans",
+    pathogenType: "fungal",
+    primaryZones: ["gangetic_new_alluvial", "old_alluvial", "red_laterite", "terai_teesta"],
+    symptomsBn: [
+      "পাতার কিনারা বা ডগায় জলছাপ ভেজা কালচে-বাদামি দাগ যা দ্রুত ছড়িয়ে পড়ে।",
+      "ভোরের কুয়াশাচ্ছন্ন সময়ে আক্রান্ত পাতার নিচের পিঠে সাদা তুলোর মতো ছত্রাক স্পোর লক্ষ্য করা যায়।",
+      "তীব্র আক্রমণে ডালপালা পচে নুয়ে পড়ে এবং মাঠজুড়ে দ্রুত পাতা খসে পচন ধরে।",
+    ],
+    symptomsEn: [
+      "Water-soaked dark lesions starting from leaf tips and margins spreading rapidly.",
+      "White fungal downy mildew growth visible on the underside of leaves during morning fog.",
+      "Stem blackened and plant collapses rapidly under humid conditions.",
+    ],
+    etiologyAndSpreadBn: [
+      "Phytophthora infestans ছত্রাক ঘন কুয়াশা ও মেঘলা আবহাওয়ায় দ্রুত ছড়ায়।",
+      "তাপমাত্রা ১০-১৮ ডিগ্রি সেলসিয়াস এবং আপেক্ষিক আর্দ্রতা ৮৫%-এর বেশি থাকলে এই রোগ মহামারি আকার ধারণ করে।",
+    ],
+    etiologyAndSpreadEn: [
+      "Pathogen spreads via wind-borne sporangia in foggy, cloudy weather.",
+      "High humidity (>85%) with cool temperatures (10-18°C) favors epidemic spread.",
+    ],
+    culturalControls: [
+      {
+        titleBn: "কুয়াশার সময় সেচ নিয়ন্ত্রণ",
+        titleEn: "Irrigation Management During Fog",
+        descriptionBn: "ঘন কুয়াশার দিনে জমিতে ওপর থেকে জল স্প্রিংকলার বা প্লাবন সেচ দেওয়া কঠোরভাবে বন্ধ রাখুন।",
+        descriptionEn: "Strictly avoid overhead sprinkler irrigation or flood irrigation during dense fog.",
+        timing: "vegetative",
+      },
+      {
+        titleBn: "আক্রান্ত গাছ অপসারণ (Roguing)",
+        titleEn: "Field Sanitation and Roguing",
+        descriptionBn: "রোগের প্রথম লক্ষণ দেখামাত্র আক্রান্ত গাছ সাবধানে উপড়ে মাঠের বাইরে মাটির নিচে পুঁতে ফেলুন।",
+        descriptionEn: "Immediately rogue out initial infected plants and bury them away from the field.",
+        timing: "vegetative",
+      },
+    ],
+    biologicalControls: [
+      {
+        nameBn: "ট্রাইকোডার্মা ভিরিডি ও নিম তেল প্রতিরোধক স্প্রে",
+        nameEn: "Trichoderma viride + Neem Oil Protective Spray",
+        type: "microbial",
+        activeAgent: "Trichoderma viride 1% WP (2x10^6 cfu/g)",
+        dosage: "৫ গ্রাম ট্রাইকোডার্মা + ৩ মিলি নিম তেল প্রতি লিটার জল",
+        bighaDosage: "৩২৫ গ্রাম ট্রাইকোডার্মা + ২০০ মিলি নিম তেল প্রতি বিঘা (৬৫ লিটার জলে)",
+        applicationMethod: "বিকেলের দিকে পাতার উভয় পিঠে ভালো করে ভিজিয়ে স্প্রে করুন। কুয়াশা আসার আগে আগাম প্রতিরোধ হিসেবে কাজ করে।",
+        safety: "সম্পূর্ণ পরিবেশবান্ধব, মানুষ ও গবাদি পশুর জন্য নিরাপদ।",
+        waitingPeriodDays: 0,
+      },
+    ],
+    verifiedChemicalTreatments: [
+      {
+        tradeNameExamples: ["Ridomil Gold", "Krilaxyl 35 SD", "Metamil 72 WP"],
+        activeIngredient: "মেটালাক্সিল ৮% + ম্যানকোজেব ৬৪% ডব্লিউপি (Metalaxyl 8% + Mancozeb 64% WP)",
+        cibrcApproved: true,
+        dosagePerLiter: "২.০ - ২.৫ গ্রাম প্রতি লিটার জল",
+        dosagePerBigha: "১৩০ - ১৬০ গ্রাম প্রতি বিঘা (৬৫ লিটার জলে)",
+        waitingPeriodDays: 14,
+        maxSpraysPerSeason: 2,
+        sprayInstructions: "রোগ দেখা দেওয়ার সাথে সাথে পুরো গাছে কুয়াশা শুকিয়ে যাওয়ার পর স্প্রে করুন। ৭-১০ দিন পর প্রয়োজনে দ্বিতীয় স্প্রে দিন।",
+        resistanceManagementNote: "ছত্রাকের সহনশীলতা প্রতিরোধে একই মরশুমে মেটালাক্সিল পর পর দুই বারের বেশি স্প্রে করবেন না।",
+        safetyPrecautions: [
+          "মুখে মাস্ক ও হাতে রাবার গ্লাভস ব্যবহার করুন।",
+          "ফসল তোলার ১৪ দিন আগে স্প্রে সম্পূর্ণ বন্ধ রাখতে হবে।",
+          "বাতাসের বিপরীতে স্প্রে করবেন না।",
+        ],
+      },
+      {
+        tradeNameExamples: ["Dithane M-45", "Indofil M-45", "Uthane"],
+        activeIngredient: "ম্যানকোজেব ৭৫% ডব্লিউপি (Mancozeb 75% WP - Contact Protective)",
+        cibrcApproved: true,
+        dosagePerLiter: "২.৫ গ্রাম প্রতি লিটার জল",
+        dosagePerBigha: "১৬০ গ্রাম প্রতি বিঘা (৬৫ লিটার জলে)",
+        waitingPeriodDays: 7,
+        maxSpraysPerSeason: 3,
+        sprayInstructions: "আবহাওয়া মেঘলা বা কুয়াশাচ্ছন্ন হলে রোগ আসার আগে আগাম সুরক্ষার জন্য পাতার উভয় পিঠে স্প্রে করুন।",
+        safetyPrecautions: [
+          "স্প্রে করার পর সাবান দিয়ে ভালো করে হাত-মুখ ধুয়ে নিন।",
+          "পুকুর বা জলাশয়ের জলের কাছে স্প্রে ট্যাঙ্ক পরিষ্কার করবেন না।",
+        ],
+      },
+    ],
+    preventivePracticesBn: [
+      "প্রমাণিত রোগমুক্ত সার্টিফাইড বীজ ব্যবহার করুন (WBCADC বা NSC অনুমোদিত)।",
+      "বীজ আলু রোপণের আগে ট্রাইকোডার্মা ভিরিডি বা ম্যানকোজেব দিয়ে শোধন করে নিন।",
+      "গাছের সারি ও চারার সঠিক দূরত্ব বজায় রাখুন যাতে আলো-বাতাস চলাচল করতে পারে।",
+    ],
+    preventivePracticesEn: [
+      "Plant certified disease-free seed tubers.",
+      "Treat seed tubers with Trichoderma viride or Mancozeb slurry before planting.",
+      "Ensure proper plant spacing for adequate aeration.",
+    ],
+    safetyPrecautionsBn: [
+      "রাসায়নিক ওষুধ স্প্রে করার সময় পানাহার ও ধূমপান নিষেধ।",
+      "কীটনাশকের খালি প্যাকেট বা বোতল জমিতে না ফেলে মাটিতে গর্ত করে পুঁতে ফেলুন।",
+      "স্প্রে করা জমিতে অন্তত ২৪ ঘণ্টা গবাদি পশু চরানো যাবে না।",
+    ],
+    safetyPrecautionsEn: [
+      "Do not eat, drink, or smoke while spraying fungicides.",
+      "Safely puncture and bury empty pesticide containers away from water bodies.",
+      "Keep livestock away from treated fields for at least 24 hours.",
+    ],
+    sourceMetadata: {
+      institution: "BCKV",
+      documentTitle: "BCKV Krishi Projukti Sahayika (রবি শস্য প্যাকেজ)",
+      publicationYear: 2024,
+      sectionReference: "আলু চাষ ও সমন্বিত রোগ ব্যবস্থাপনা, পৃষ্ঠা ৪২-৪৬",
+      verifiedByExpert: true,
+      officialUrl: "https://bckv.edu.in",
+    },
+    verifiedChemicalAvailable: true,
+  },
+
+  // 2. POTATO EARLY BLIGHT
+  {
+    id: "kb-potato-early-blight",
+    cropId: "potato",
+    cropNameBn: "আলু",
+    cropNameEn: "Potato",
+    cropScientificName: "Solanum tuberosum",
+    susceptibleVarieties: ["কুফরি জ্যোতি", "কুফরি চন্দ্রমুখী"],
+    tolerantVarieties: ["কুফরি আনন্দ"],
+    diseaseNameBn: "আলুর আগাম ধসা রোগ (Early Blight)",
+    diseaseNameEn: "Potato Early Blight",
+    pathogenScientificName: "Alternaria solani",
+    pathogenType: "fungal",
+    primaryZones: ["gangetic_new_alluvial", "red_laterite", "old_alluvial"],
+    symptomsBn: [
+      "নিচের পুরোনো পাতায় গাঢ় বাদামি থেকে কালচে রঙের কোণাকৃতি দাগ।",
+      "দাগের ভেতর মাছের চোখের মতো বা টার্গেট বোর্ডের মতো এককেন্দ্রিক বলয় (Concentric rings) স্পষ্ট দেখা যায়।",
+      "আক্রান্ত পাতা হলুদ হয়ে শুকিয়ে ঝরে পড়ে।",
+    ],
+    symptomsEn: [
+      "Dark brown to black angular spots on lower older leaves.",
+      "Concentric rings resembling a target board within the lesions.",
+      "Leaves turn yellow and dry prematurely.",
+    ],
+    etiologyAndSpreadBn: [
+      "উষ্ণ ও আর্দ্র আবহাওয়ায় অল্টারনারিয়া ছত্রাকের স্পোর বাতাসের মাধ্যমে ছড়ায়।",
+    ],
+    etiologyAndSpreadEn: [
+      "Alternaria solani thrives in alternating wet and dry warm conditions (24-30°C).",
+    ],
+    culturalControls: [
+      {
+        titleBn: "সুষম সার প্রয়োগ ও পটাশ ব্যবস্থাপনা",
+        titleEn: "Balanced Fertilization & Potash Management",
+        descriptionBn: "নাইট্রোজেনের অতিরিক্ত ব্যবহার বর্জন করুন এবং পর্যাপ্ত পটাশ সার প্রয়োগ করুন।",
+        descriptionEn: "Avoid excess nitrogen and ensure adequate potassium application.",
+        timing: "vegetative",
+      },
+    ],
+    biologicalControls: [
+      {
+        nameBn: "সিউডোমোনাস ফ্লুরোসেন্স স্প্রে",
+        nameEn: "Pseudomonas fluorescens Bio-spray",
+        type: "microbial",
+        activeAgent: "Pseudomonas fluorescens 1% WP",
+        dosage: "৫ গ্রাম প্রতি লিটার জল",
+        bighaDosage: "৩২৫ গ্রাম প্রতি বিঘা (৬৫ লিটার জলে)",
+        applicationMethod: "পাতায় লক্ষণ দেখা দিলে সকালে স্প্রে করুন।",
+        safety: "সম্পূর্ণ বিষমুক্ত ও প্রাকৃতিক জৈব নিয়ন্ত্রণ।",
+        waitingPeriodDays: 0,
+      },
+    ],
+    verifiedChemicalTreatments: [
+      {
+        tradeNameExamples: ["Antracol", "Propineb 70 WP"],
+        activeIngredient: "প্রোপিনেব ৭০% ডব্লিউপি (Propineb 70% WP)",
+        cibrcApproved: true,
+        dosagePerLiter: "২.০ গ্রাম প্রতি লিটার জল",
+        dosagePerBigha: "১৩০ গ্রাম প্রতি বিঘা",
+        waitingPeriodDays: 10,
+        maxSpraysPerSeason: 2,
+        sprayInstructions: "লক্ষণ দেখা দেওয়া মাত্র পাতার উভয় পিঠে ভালো করে স্প্রে করুন।",
+        safetyPrecautions: ["মাস্ক ও সুরক্ষামূলক পোশাক পরিধান করুন।"],
+      },
+    ],
+    preventivePracticesBn: [
+      "ফসলের অবশিষ্টাংশ পুড়িয়ে বা গভীরভাবে চাষ দিয়ে মাটির নিচে মিশিয়ে দিন।",
+      "টমেটো বা বেগুন চাষের সংলগ্ন জমিতে আলুর আগাম চাষ এড়িয়ে চলুন।",
+    ],
+    preventivePracticesEn: [
+      "Destroy and plow under crop residues after harvest.",
+      "Avoid planting adjacent to solanaceous crops like tomato.",
+    ],
+    safetyPrecautionsBn: ["রাসায়নিক ব্যবহারের পর সাবান জল দিয়ে স্নান করুন।"],
+    safetyPrecautionsEn: ["Wash hands and body thoroughly after pesticide application."],
+    sourceMetadata: {
+      institution: "BCKV",
+      documentTitle: "BCKV Krishi Projukti Sahayika",
+      publicationYear: 2024,
+      sectionReference: "আলু রোগ ব্যবস্থাপনা, পৃষ্ঠা ৪৭",
+      verifiedByExpert: true,
+    },
+    verifiedChemicalAvailable: true,
+  },
+
+  // 3. PADDY BACTERIAL LEAF BLIGHT
+  {
+    id: "kb-paddy-bacterial-blight",
+    cropId: "paddy",
+    cropNameBn: "ধান",
+    cropNameEn: "Paddy / Rice",
+    cropScientificName: "Oryza sativa",
+    susceptibleVarieties: ["স্বর্ণা (MTU-7029)", "ললাট"],
+    tolerantVarieties: ["অজিত", "আইআর-৬৪", "স্বর্ণা-সাব ১"],
+    diseaseNameBn: "ধানের ব্যাকটেরিয়াল পাতা পোড়া রোগ (Bacterial Leaf Blight)",
+    diseaseNameEn: "Paddy Bacterial Leaf Blight",
+    pathogenScientificName: "Xanthomonas oryzae pv. oryzae",
+    pathogenType: "bacterial",
+    primaryZones: ["gangetic_new_alluvial", "coastal_saline", "old_alluvial", "terai_teesta"],
+    symptomsBn: [
+      "পাতার ডগা ও কিনারায় ঢেউ খেলানো জলছাপ দাগ শুরু হয়ে পাতার নিচের দিকে এগোয়।",
+      "আক্রান্ত অংশ দ্রুত খড়ের মতো শুকিয়ে সাদাটে-হলুদ হয়ে যায়।",
+      "ভোরবেলা আক্রান্ত পাতায় হলুদ রঙের আঠালো ব্যাকটেরিয়াল পুঁজের ফোঁটা (Bacterial ooze) দেখা যায়।",
+    ],
+    symptomsEn: [
+      "Water-soaked to yellowish-white wavy lesions starting at leaf margins and progressing down.",
+      "Infected leaves dry out rapidly like straw.",
+      "Bacterial milky exudates/ooze bead up on leaf margins during humid mornings.",
+    ],
+    etiologyAndSpreadBn: [
+      "Xanthomonas oryzae ব্যাকটেরিয়া ভারী বৃষ্টি ও ঝড়ো বাতাসে পাতার আঘাত দিয়ে ভেতরে প্রবেশ করে।",
+      "জমিতে অতিরিক্ত ইউরিয়া সার দিলে রোগের আক্রমণ মারাত্মক বৃদ্ধি পায়।",
+    ],
+    etiologyAndSpreadEn: [
+      "Enters through hydathodes or wounds caused by stormy rains and gusty winds.",
+      "Excessive nitrogen application predisposes the crop to severe infection.",
+    ],
+    culturalControls: [
+      {
+        titleBn: "নাইট্রোজেন নিয়ন্ত্রণ ও পটাশ বৃদ্ধি",
+        titleEn: "Nitrogen Halting & Potash Application",
+        descriptionBn: "রোগের লক্ষণ দেখা দিলে সাথে সাথে জমিতে ইউরিয়া চাপান দেওয়া বন্ধ রাখুন এবং বিঘা প্রতি ৫ কেজি মিউরেট অফ পটাশ (MOP) দিন।",
+        descriptionEn: "Immediately stop nitrogen top dressing and apply 5 kg MOP per bigha.",
+        timing: "vegetative",
+      },
+      {
+        titleBn: "জমি থেকে জল নিকাশ",
+        titleEn: "Water Drainage",
+        descriptionBn: "জমি থেকে আক্রান্ত জল নিকাশ করে ২-৩ দিন শুকিয়ে নিয়ে নতুন করে হালকা সেচ দিন।",
+        descriptionEn: "Drain stagnant standing water from infected fields for 2-3 days before fresh shallow irrigation.",
+        timing: "vegetative",
+      },
+    ],
+    biologicalControls: [
+      {
+        nameBn: "সিউডোমোনাস ফ্লুরোসেন্স চারা শোধন ও স্প্রে",
+        nameEn: "Pseudomonas fluorescens Seedling Dip & Foliar Spray",
+        type: "microbial",
+        activeAgent: "Pseudomonas fluorescens 1.5% WP",
+        dosage: "১০ গ্রাম প্রতি লিটার জল (চারা রোপণের সময়) অথবা ৫ গ্রাম/লিটার স্প্রে",
+        applicationMethod: "চারা রোপণের পূর্বে শিকড় ভিজিয়ে রাখুন অথবা প্রাথমিক আক্রমণে স্প্রে করুন।",
+        safety: "সম্পূর্ণ বিষমুক্ত ও প্রাকৃতিক জৈব ব্যাকটেরিসাইড।",
+        waitingPeriodDays: 0,
+      },
+    ],
+    verifiedChemicalTreatments: [
+      {
+        tradeNameExamples: ["Streptocycline", "Plantomycin", "Bacterimycin"],
+        activeIngredient: "স্ট্রেপ্টোমাইসিন সালফেট ৯০% + টেট্রাসাইক্লিন হাইড্রোক্লোরাইড ১০% (Streptocycline) + কপার অক্সিক্লোরাইড",
+        cibrcApproved: true,
+        dosagePerLiter: "স্ট্রেপ্টোসাইক্লিন ০.১ গ্রাম (১ গ্রাম / ১০ লিটার জল) + কপার অক্সিক্লোরাইড ২.৫ গ্রাম প্রতি লিটার জল",
+        dosagePerBigha: "৬ গ্রাম স্ট্রেপ্টোসাইক্লিন + ১৬০ গ্রাম কপার অক্সিক্লোরাইড প্রতি বিঘা (৬৫ লিটার জলে)",
+        waitingPeriodDays: 21,
+        maxSpraysPerSeason: 2,
+        sprayInstructions: "কুয়াশা বা শিশির শুকিয়ে যাওয়ার পর পাতার উভয় পিঠে ভালো করে স্প্রে করুন। প্রয়োজনে ১০ দিন পর একবার পুনরাবৃত্তি করুন।",
+        safetyPrecautions: [
+          "মুখে মাস্ক ব্যবহার বাধ্যতামূলক।",
+          "জলাশয়ের মাছের সংস্পর্শে যাতে দ্রবণ না যায় তা নিশ্চিত করুন।",
+        ],
+      },
+    ],
+    preventivePracticesBn: [
+      "রোগমুক্ত সার্টিফাইড বীজ ব্যবহার এবং বীজ শোধন বাধ্যতামূলক।",
+      "জমিতে অতিরিক্ত জল দাঁড়াতে দেবেন না।",
+      "ব্লাইট সহনশীল জাত (যেমন অজিত বা স্বর্ণা-সাব ১) চাষ করুন।",
+    ],
+    preventivePracticesEn: [
+      "Use certified disease-free paddy seed.",
+      "Avoid prolonged deep water stagnation.",
+      "Select BLB-tolerant cultivars.",
+    ],
+    safetyPrecautionsBn: ["স্প্রে করার সময় প্রতিরক্ষামূলক চশমা ও মাস্ক ব্যবহার করুন।"],
+    safetyPrecautionsEn: ["Wear protective goggles and face mask while preparing spray solution."],
+    sourceMetadata: {
+      institution: "ICAR",
+      documentTitle: "ICAR National Rice Research Institute (NRRI) Disease Compendium",
+      publicationYear: 2023,
+      sectionReference: "Bacterial Diseases of Rice, pp. 18-24",
+      verifiedByExpert: true,
+    },
+    verifiedChemicalAvailable: true,
+  },
+
+  // 4. PADDY SHEATH BLIGHT
+  {
+    id: "kb-paddy-sheath-blight",
+    cropId: "paddy",
+    cropNameBn: "ধান",
+    cropNameEn: "Paddy / Rice",
+    cropScientificName: "Oryza sativa",
+    susceptibleVarieties: ["স্বর্ণা", "পূজা", "আইআর-৩৬"],
+    tolerantVarieties: ["পঙ্কজ"],
+    diseaseNameBn: "ধানের খোল পোড়া রোগ (Sheath Blight)",
+    diseaseNameEn: "Paddy Sheath Blight",
+    pathogenScientificName: "Rhizoctonia solani",
+    pathogenType: "fungal",
+    primaryZones: ["gangetic_new_alluvial", "coastal_saline", "old_alluvial", "terai_teesta"],
+    symptomsBn: [
+      "জলের সমতলে গাছের পাতার খোলে সবুজাভ-ধূসর বা ডিম্বাকৃতি সাপের চামড়ার মতো দাগ।",
+      "দাগগুলো ওপরের দিকে ছড়িয়ে পুরো খোল ও পাতায় বিস্তৃত হয়।",
+      "আক্রান্ত অংশে ছোট ছোট সরিষার দানার মতো ছত্রাকের স্ক্লেরোসিয়া দানা দেখা যায়।",
+    ],
+    symptomsEn: [
+      "Greenish-grey oval or irregular snake-skin lesions on leaf sheaths near water line.",
+      "Lesions coalesce and spread upward to upper leaves.",
+      "Brown sclerotial mustard-seed-like bodies form on infected sheaths.",
+    ],
+    etiologyAndSpreadBn: [
+      "Rhizoctonia solani ছত্রাকের স্ক্লেরোসিয়া সেচের জলের ওপর ভেসে অন্য গাছে ছড়িয়ে পড়ে।",
+      "উচ্চ তাপমাত্রা (২৮-৩২ ডিগ্রি সেলসিয়াস) এবং অতি ঘন চারা রোপণে রোগ তীব্র হয়।",
+    ],
+    etiologyAndSpreadEn: [
+      "Sclerotia float on irrigation water and infect neighboring tillers at water-contact line.",
+      "High temperature and dense canopy foster rapid progression.",
+    ],
+    culturalControls: [
+      {
+        titleBn: "চারার পরিমিত দূরত্ব বজায় রাখা",
+        titleEn: "Canopy Airflow Management",
+        descriptionBn: "চারা রোপণের সময় ২০ সেমি x ১৫ সেমি দূরত্ব বজায় রাখুন এবং প্রতি ১০ সারির পর একটি সারি ফাঁকা (Alleyway) রাখুন।",
+        descriptionEn: "Maintain 20cm x 15cm spacing and leave an open alleyway after every 10 rows for light and airflow.",
+        timing: "pre-sowing",
+      },
+    ],
+    biologicalControls: [
+      {
+        nameBn: "ট্রাইকোডার্মা হার্জিয়ানাম স্প্রে",
+        nameEn: "Trichoderma harzianum Bio-fungicide",
+        type: "microbial",
+        activeAgent: "Trichoderma harzianum 2% WP",
+        dosage: "৫ গ্রাম প্রতি লিটার জল",
+        bighaDosage: "৩২৫ গ্রাম প্রতি বিঘা",
+        applicationMethod: "গাছের গোড়ার দিকে পাতার খোলে ভালো করে স্প্রে করুন।",
+        safety: "সম্পূর্ণ নিরাপদ ও উপকারী ছত্রাক।",
+        waitingPeriodDays: 0,
+      },
+    ],
+    verifiedChemicalTreatments: [
+      {
+        tradeNameExamples: ["Sheathmar", "Rizocin", "Valida"],
+        activeIngredient: "ভ্যালিডামাইসিন ৩% এল (Validamycin 3% L)",
+        cibrcApproved: true,
+        dosagePerLiter: "২.০ - ২.৫ মিলি প্রতি লিটার জল",
+        dosagePerBigha: "১৩০ - ১৬০ মিলি প্রতি বিঘা (৬৫ লিটার জলে)",
+        waitingPeriodDays: 15,
+        maxSpraysPerSeason: 2,
+        sprayInstructions: "গাছের গোড়ার অংশে পাতার খোলে শিশির শুকিয়ে যাওয়ার পর স্প্রে করুন।",
+        safetyPrecautions: ["মাস্ক পরুন এবং স্প্রে করার পর হাত-মুখ ধুয়ে নিন।"],
+      },
+      {
+        tradeNameExamples: ["Contaf 5 EC", "Hexastop"],
+        activeIngredient: "হেক্সাকোনাজোল ৫% ইসি (Hexaconazole 5% EC)",
+        cibrcApproved: true,
+        dosagePerLiter: "২.০ মিলি প্রতি লিটার জল",
+        dosagePerBigha: "১৩০ মিলি প্রতি বিঘা",
+        waitingPeriodDays: 20,
+        maxSpraysPerSeason: 1,
+        sprayInstructions: "তীব্র প্রাদুর্ভাবে বিকল্প ছত্রাকনাশক হিসেবে ব্যবহার করুন।",
+        safetyPrecautions: ["জলজ প্রাণীর ক্ষতি এড়াতে সরাসরি পুকুরের কাছে স্প্রে করবেন না।"],
+      },
+    ],
+    preventivePracticesBn: [
+      "আগের ফসলের খড় ও নাড়া জমিতে পুড়িয়ে বা পচিয়ে ফেলুন।",
+      "জমির আগাছা পরিষ্কার রাখুন।",
+    ],
+    preventivePracticesEn: [
+      "Incorporate stubble and eradicate weed hosts from bunds.",
+    ],
+    safetyPrecautionsBn: ["কীটনাশক ছিটানোর সময় প্রতিরক্ষামূলক গ্লাভস ব্যবহার করুন।"],
+    safetyPrecautionsEn: ["Wear protective gloves during spray preparation."],
+    sourceMetadata: {
+      institution: "BCKV",
+      documentTitle: "BCKV Krishi Projukti Sahayika (খরিফ শস্য)",
+      publicationYear: 2024,
+      sectionReference: "ধানের রোগ ও প্রতিকার, পৃষ্ঠা ২৭-২৯",
+      verifiedByExpert: true,
+    },
+    verifiedChemicalAvailable: true,
+  },
+
+  // 5. JUTE STEM ROT
+  {
+    id: "kb-jute-stem-rot",
+    cropId: "jute",
+    cropNameBn: "পাট",
+    cropNameEn: "Jute",
+    cropScientificName: "Corchorus olitorius",
+    susceptibleVarieties: ["জেআরও-৫২৪ (নবীন)", "জেআরও-৬৩২"],
+    tolerantVarieties: ["জেআরও-২০৪", "ইরা"],
+    diseaseNameBn: "পাটের কাণ্ড পচা রোগ (Jute Stem Rot)",
+    diseaseNameEn: "Jute Stem Rot",
+    pathogenScientificName: "Macrophomina phaseolina",
+    pathogenType: "fungal",
+    primaryZones: ["gangetic_new_alluvial", "old_alluvial", "terai_teesta"],
+    symptomsBn: [
+      "কাণ্ডের যে কোনো অংশে বিশেষ করে পাতার গোড়ায় বাদামি থেকে কালচে দাগ দেখা দেয়।",
+      "দাগ কাণ্ডের চারপাশে ছড়িয়ে গাছ শুকিয়ে যায় এবং কাণ্ড ফেটে কালচে আঁশ বেরিয়ে আসে।",
+      "আক্রান্ত কাণ্ডের ছালে ক্ষুদ্র কালো পিন মাথার মতো স্পোরের দানা দেখা যায়।",
+    ],
+    symptomsEn: [
+      "Dark brown lesions appear on stems, particularly at leaf nodal joints.",
+      "Lesions girdle the stem, causing wilting, stem splitting, and shredding.",
+      "Minute black pycnidia form under the epidermis.",
+    ],
+    etiologyAndSpreadBn: [
+      "মাটি ও বীজবাহিত Macrophomina ছত্রাক অতিরিক্ত জল জমে থাকা জমিতে দ্রুত বৃদ্ধি পায়।",
+    ],
+    etiologyAndSpreadEn: [
+      "Soil and seed-borne fungus aggravated by acidic soils and waterlogging.",
+    ],
+    culturalControls: [
+      {
+        titleBn: "চুন প্রয়োগ ও জমি শোধন",
+        titleEn: "Liming & Soil Reclamation",
+        descriptionBn: "জমির মাটি অম্ল হলে পাট বোনার ৩ সপ্তাহ আগে বিঘা প্রতি ৩০-৩৫ কেজি চুন প্রয়োগ করুন।",
+        descriptionEn: "Apply 30-35 kg lime per bigha 3 weeks prior to sowing in acidic soils.",
+        timing: "pre-sowing",
+      },
+      {
+        titleBn: "জল নিষ্কাশন",
+        titleEn: "Field Drainage",
+        descriptionBn: "পাট জমিতে বর্ষায় জল দাঁড়িয়ে থাকলে অবিলম্বে নিকাশি নালা কেটে জল বার করে দিন।",
+        descriptionEn: "Provide drainage channels to prevent water accumulation around root zones.",
+        timing: "vegetative",
+      },
+    ],
+    biologicalControls: [
+      {
+        nameBn: "ট্রাইকোডার্মা ভিরিডি বীজ শোধন ও জমি শোধন",
+        nameEn: "Trichoderma viride Seed & Soil Inoculation",
+        type: "microbial",
+        activeAgent: "Trichoderma viride 1% WP",
+        dosage: "প্রতি কেজি বীজে ১০ গ্রাম অথবা গোবর সারের সাথে বিঘা প্রতি ১ কেজি",
+        bighaDosage: "১ কেজি ট্রাইকোডার্মা + ৫০ কেজি পচা গোবর সার",
+        applicationMethod: "পাট বোনার আগে মাটিতে মিশিয়ে দিন অথবা বীজ শোধন করুন।",
+        safety: "সম্পূর্ণ পরিবেশবান্ধব জৈব শোধন।",
+        waitingPeriodDays: 0,
+      },
+    ],
+    verifiedChemicalTreatments: [
+      {
+        tradeNameExamples: ["Bavistin", "Carbendazim 50 WP"],
+        activeIngredient: "কার্বেনডাজিম ৫০% ডব্লিউপি (Carbendazim 50% WP)",
+        cibrcApproved: true,
+        dosagePerLiter: "১.৫ গ্রাম প্রতি লিটার জল",
+        dosagePerBigha: "১০০ গ্রাম প্রতি বিঘা (৬৫ লিটার জলে)",
+        waitingPeriodDays: 20,
+        maxSpraysPerSeason: 2,
+        sprayInstructions: "কাণ্ডে রোগের দাগ দেখা মাত্র গাছের সম্পূর্ণ কাণ্ড ভিজিয়ে স্প্রে করুন।",
+        safetyPrecautions: ["মাস্ক পরুন এবং খালি পাত্র মাটিতে পুঁতে দিন।"],
+      },
+      {
+        tradeNameExamples: ["Blitox 50", "Blue Copper"],
+        activeIngredient: "কপার অক্সিক্লোরাইড ৫০% ডব্লিউপি (Copper Oxychloride 50% WP)",
+        cibrcApproved: true,
+        dosagePerLiter: "৩.০ গ্রাম প্রতি লিটার জল",
+        dosagePerBigha: "২০০ গ্রাম প্রতি বিঘা",
+        waitingPeriodDays: 14,
+        maxSpraysPerSeason: 2,
+        sprayInstructions: "বিকল্প স্পর্শক ছত্রাকনাশক হিসেবে ব্যবহার্য।",
+        safetyPrecautions: ["চোখে ছিটকে পড়া থেকে বাঁচতে সাবধানে ব্যবহার করুন।"],
+      },
+    ],
+    preventivePracticesBn: [
+      "পাট কাটার পর গোড়া উপড়ে নষ্ট করে ফেলুন।",
+      "পরপর একই জমিতে পাট চাষ না করে ফসল আবর্তন করুন।",
+    ],
+    preventivePracticesEn: [
+      "Destroy and burn leftover jute stubbles.",
+      "Practice crop rotation with mustard or pulses.",
+    ],
+    safetyPrecautionsBn: ["বাতাসের অনুকূলে স্প্রে করুন।"],
+    safetyPrecautionsEn: ["Spray along wind direction."],
+    sourceMetadata: {
+      institution: "ICAR",
+      documentTitle: "ICAR Central Research Institute for Jute and Allied Fibres (CRIJAF)",
+      publicationYear: 2023,
+      sectionReference: "Jute Pest & Disease Management Package",
+      verifiedByExpert: true,
+    },
+    verifiedChemicalAvailable: true,
+  },
+
+  // 6. BRINJAL SHOOT AND FRUIT BORER
+  {
+    id: "kb-brinjal-borer",
+    cropId: "brinjal",
+    cropNameBn: "বেগুন",
+    cropNameEn: "Brinjal (Eggplant)",
+    cropScientificName: "Solanum melongena",
+    susceptibleVarieties: ["মুকুটকেশী", "বেনারসি"],
+    tolerantVarieties: ["বিসিবি-১১", "পুসা পার্পল রাউন্ড"],
+    diseaseNameBn: "বেগুনের ডগা ও ফল ছিদ্রকারী পোকা (Shoot & Fruit Borer)",
+    diseaseNameEn: "Brinjal Shoot and Fruit Borer",
+    pathogenScientificName: "Leucinodes orbonalis",
+    pathogenType: "pest",
+    primaryZones: ["gangetic_new_alluvial", "old_alluvial", "red_laterite", "coastal_saline"],
+    symptomsBn: [
+      "কচি ডগার ভেতর শুঁয়োপোকা ঢুকে খাওয়ার ফলে ডগা নুয়ে পড়ে শুকিয়ে যায়।",
+      "ফলের গায়ে গোল ছিদ্র দেখা যায় এবং ছিদ্রের মুখে পোকার মল জমে থাকে।",
+      "আক্রান্ত বেগুন বিকৃত ও খাওয়ার অনুপযোগী হয়ে পড়ে।",
+    ],
+    symptomsEn: [
+      "Caterpillar bores into tender terminal shoots causing wilting and drooping.",
+      "Circular entry holes on fruits plugged with frass/excreta.",
+      "Damaged fruits rot and lose commercial value.",
+    ],
+    etiologyAndSpreadBn: [
+      "Leucinodes orbonalis মথের কীড়া সারা বছর বিশেষ করে গরম ও আর্দ্র আবহাওয়ায় সক্রিয় থাকে।",
+    ],
+    etiologyAndSpreadEn: [
+      "Larvae bore into internal tissues within hours of hatching.",
+    ],
+    culturalControls: [
+      {
+        titleBn: "আক্রান্ত ডগা কেটে ফেলা (Clipping)",
+        titleEn: "Clipping of Drooping Shoots",
+        descriptionBn: "সপ্তাহে দুইবার আক্রান্ত নুয়ে পড়া ডগা ভেতরের পোকা সহ কেটে কেরোসিন মিশ্রিত জলে ফেলে ধ্বংস করুন।",
+        descriptionEn: "Clip drooped terminal shoots along with larvae twice a week and destroy.",
+        timing: "vegetative",
+      },
+      {
+        titleBn: "ফেরোমোন ফাঁদ স্থাপন",
+        titleEn: "Pheromone Trapping",
+        descriptionBn: "বিঘা প্রতি ৩-৪টি লিউসিনোডের ফেরোমোন ফাঁদ (Lucin-lure) স্থাপন করে পুরুষ মথ আকৃষ্ট করে ধ্বংস করুন।",
+        descriptionEn: "Install 3-4 Lucin-lure pheromone traps per bigha to mass trap male moths.",
+        timing: "all-stages",
+      },
+    ],
+    biologicalControls: [
+      {
+        nameBn: "নিমাজল / নিম তেল স্প্রে",
+        nameEn: "Azadirachtin 10000 ppm Bio-insecticide",
+        type: "botanical",
+        activeAgent: "Azadirachtin 1% (10000 ppm)",
+        dosage: "২.০ মিলি প্রতি লিটার জল",
+        bighaDosage: "১৩০ মিলি প্রতি বিঘা",
+        applicationMethod: "ডগা ও ফলে বিকেলের দিকে স্প্রে করুন। ডিম ফুটে বেরোনো সদ্যজাত পোকা দমনে কার্যকর।",
+        safety: "উপকারী মৌমাছি ও মাকড়সার জন্য নিরাপদ।",
+        waitingPeriodDays: 3,
+      },
+    ],
+    verifiedChemicalTreatments: [
+      {
+        tradeNameExamples: ["Coragen", "Vesticor"],
+        activeIngredient: "ক্লোরানট্রানিলিপ্রোল ১৮.৫% এসসি (Chlorantraniliprole 18.5% SC)",
+        cibrcApproved: true,
+        dosagePerLiter: "০.৪ মিলি প্রতি লিটার জল (৪ মিলি / ১০ লিটার জল)",
+        dosagePerBigha: "২৬ মিলি প্রতি বিঘা (৬৫ লিটার জলে)",
+        waitingPeriodDays: 3,
+        maxSpraysPerSeason: 2,
+        sprayInstructions: "পোকার আক্রমণ বেশি হলে বিকেলের দিকে ফুল ও কচি ফলে ভালো করে স্প্রে করুন।",
+        resistanceManagementNote: "একই কীটনাশক ঘন ঘন স্প্রে না করে ঘুরিয়ে স্প্রে করুন।",
+        safetyPrecautions: [
+          "স্প্রে করার ৩ দিন পর পর্যন্ত বেগুন তুলবেন না।",
+          "খালি বোতল জমিতে ফেলবেন না।",
+        ],
+      },
+    ],
+    preventivePracticesBn: [
+      "বেগুন রোপণের পর জমি নিয়মিত আগাছামুক্ত রাখুন।",
+      "সীমানা বরাবর ফাঁদ ফসল হিসেবে গাঁদা ফুল লাগান।",
+    ],
+    preventivePracticesEn: [
+      "Keep field clean of solanaceous weeds.",
+      "Plant marigold trap crops on border rows.",
+    ],
+    safetyPrecautionsBn: ["তোলার ৩ দিন আগে রাসায়নিক স্প্রে সম্পূর্ণ বন্ধ রাখুন।"],
+    safetyPrecautionsEn: ["Observe strict 3-day pre-harvest waiting period."],
+    sourceMetadata: {
+      institution: "BCKV",
+      documentTitle: "BCKV Krishi Projukti Sahayika (সবজি চাষ)",
+      publicationYear: 2024,
+      sectionReference: "বেগুনের ক্ষতিকারক পোকা নিয়ন্ত্রণ, পৃষ্ঠা ৭২-৭৫",
+      verifiedByExpert: true,
+    },
+    verifiedChemicalAvailable: true,
+  },
+
+  // 7. PAPAYA RINGSPOT VIRUS (Demonstrates unavailable verified chemical treatment)
+  {
+    id: "kb-papaya-ringspot-virus",
+    cropId: "papaya",
+    cropNameBn: "পেঁপে",
+    cropNameEn: "Papaya",
+    cropScientificName: "Carica papaya",
+    susceptibleVarieties: ["রেড লেডি ৭৮৬", "রাঁচি"],
+    tolerantVarieties: [],
+    diseaseNameBn: "পেঁপের রিং স্পট মোজাইক ভাইরাস (Papaya Ringspot Virus)",
+    diseaseNameEn: "Papaya Ringspot Virus",
+    pathogenScientificName: "Papaya ringspot potyvirus (PRSV)",
+    pathogenType: "viral",
+    primaryZones: ["gangetic_new_alluvial", "old_alluvial", "terai_teesta", "red_laterite"],
+    symptomsBn: [
+      "কচি পাতায় হালকা হলুদ ও গাড় সবুজ মোজাইক রঙের দাগ এবং পাতা কুঁকড়ে যাওয়া।",
+      "কাণ্ড ও পাতার বোঁটায় গাঢ় সবুজ তৈলাক্ত জলছাপ দাগ।",
+      "ফলের গায়ে গাঢ় সবুজ গোল গোল রিং বা চক্রাকার দাগ।",
+    ],
+    symptomsEn: [
+      "Yellow-green mosaic mottling and leaf distortion on young leaves.",
+      "Dark green oily streaks on petiole and upper trunk.",
+      "Concentric circular rings on fruit surface.",
+    ],
+    etiologyAndSpreadBn: [
+      "জাব পোকা (Aphids) দ্বারা এই ভাইরাস সংক্রামিত গাছ থেকে সুস্থ গাছে ছড়ায়।",
+    ],
+    etiologyAndSpreadEn: [
+      "Transmitted in a non-persistent manner by multiple aphid vector species.",
+    ],
+    culturalControls: [
+      {
+        titleBn: "আক্রান্ত গাছ অবিলম্বে উপড়ে ফেলা",
+        titleEn: "Immediate Eradication of Infected Trees",
+        descriptionBn: "ভাইরাসে আক্রান্ত গাছ দেখামাত্র শিকড়সহ উপড়ে মাঠের বাইরে পুড়িয়ে নষ্ট করে দিন। এটি নিরাময়যোগ্য নয়।",
+        descriptionEn: "Uproot and burn virus-infected trees immediately; viral infection is incurable.",
+        timing: "all-stages",
+      },
+      {
+        titleBn: "সীমানা বরাবর ভুট্টা বা জোয়ারের পর্দা ফসল",
+        titleEn: "Barrier Crop Cultivation",
+        descriptionBn: "পেঁপে বাগানের চারদিকে ২ সারি ভুট্টা বা জোয়ারের ঘন পর্দা ফসল লাগান যাতে জাব পোকা সরাসরি পেঁপে গাছে বসতে না পারে।",
+        descriptionEn: "Plant 2 dense rows of maize or sorghum as a wind/insect barrier around the papaya orchard.",
+        timing: "pre-sowing",
+      },
+    ],
+    biologicalControls: [
+      {
+        nameBn: "নিম তেল জাব পোকা প্রতিরোধক স্প্রে",
+        nameEn: "Neem Oil Aphid Vector Repellent",
+        type: "botanical",
+        activeAgent: "Neem Oil (Cold Pressed) 3%",
+        dosage: "৫ মিলি নিম তেল + ১ মিলি তরল সাবান প্রতি লিটার জল",
+        applicationMethod: "পাতার নিচে থাকা জাব পোকা দমনে স্প্রে করুন যাতে ভাইরাসের বিস্তার কমে।",
+        safety: "সম্পূর্ণ পরিবেশবান্ধব।",
+        waitingPeriodDays: 0,
+      },
+    ],
+    verifiedChemicalTreatments: [], // No chemical cures plant viruses!
+    preventivePracticesBn: [
+      "ভাইরাসমুক্ত নার্সারি থেকে সুস্থ চারা নির্বাচন করুন।",
+      "বাগানের ভেতরে ও চারপাশে আগাছা সম্পূর্ণ পরিষ্কার রাখুন।",
+    ],
+    preventivePracticesEn: [
+      "Procure certified virus-free seedlings from insect-proof net nurseries.",
+      "Maintain strictly weed-free orchard surrounds.",
+    ],
+    safetyPrecautionsBn: ["ভাইরাস নিরাময়ের জন্য কোনো অননুমোদিত রাসায়নিক বিষ স্প্রে করবেন না।"],
+    safetyPrecautionsEn: ["Do not apply unverified chemical mixtures for viral infections."],
+    sourceMetadata: {
+      institution: "ICAR",
+      documentTitle: "ICAR-Indian Institute of Horticultural Research (IIHR) Viral Diseases Advisory",
+      publicationYear: 2023,
+      sectionReference: "Papaya Ringspot Virus Vector Management",
+      verifiedByExpert: true,
+    },
+    verifiedChemicalAvailable: false,
+    unavailableNotice:
+      "উদ্ভিদ ভাইরাসের কোনো অনুমোদিত রাসায়নিক চিকিৎসা নেই। রাসায়নিক স্প্রে করে ভাইরাস ধ্বংস করা অসম্ভব। শুধুমাত্র বাহক জাব পোকা নিয়ন্ত্রণ এবং আক্রান্ত গাছ অবিলম্বে উপড়ে ফেলাই বিজ্ঞানসম্মত উপায়। অনুমোদনের বাইরে কোনো কীটনাশক স্প্রে করবেন না।",
+  },
+];
+

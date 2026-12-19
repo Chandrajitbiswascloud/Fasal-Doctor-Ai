@@ -1,0 +1,19 @@
+title = "Fasal Doctor Gitleaks Configuration"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Allow explicit placeholder template and redaction test strings"
+paths = [
+  '''\.env\.example$''',
+  '''tests/unit/production-health-logger\.test\.ts$''',
+]
+regexes = [
+  '''YOUR_[A-Z0-9_]+_HERE''',
+  '''your-gemini-api-key-here''',
+  '''your-data-gov-in-api-key-optional''',
+  '''mock-key''',
+  '''mock\.supabase\.co''',
+  '''example\.com''',
+]
