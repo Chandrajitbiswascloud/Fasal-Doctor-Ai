@@ -1,4 +1,4 @@
-# Fasal Doctor (ফসল ডাক্তার)
+﻿# Fasal Doctor (ফসল ডাক্তার)
 
 > **Bengali-first AI Plant Clinic & Agronomy Companion for Indian Farmers**
 
@@ -33,6 +33,30 @@ Fasal Doctor helps farmers in West Bengal and across India analyze crop leaf pho
 ---
 
 ## Architecture Overview
+
+```mermaid
+flowchart LR
+  USER["Farmer Browser / PWA (bn / hi / en)"]
+
+  subgraph Next["Next.js App Router"]
+    PAGES["Pages (/, /diagnose, /assistant, /mandi, /weather)"]
+    API["API Routes (/api/diagnose, /api/assistant, /api/mandi, /api/weather)"]
+    SVC["src/services/ + src/lib/ (Zod, Rate Limit, BCKV/ICAR Knowledge)"]
+  end
+
+  subgraph Ext["External Services"]
+    GEM["Gemini Vision API"]
+    SUP["Supabase (Auth, Postgres RLS, Private Storage)"]
+    MANDI["Data.gov.in / Agmarknet (TTL Cache + Fallback)"]
+    WX["Open-Meteo API"]
+  end
+
+  USER --> PAGES --> API --> SVC
+  SVC --> GEM
+  SVC --> SUP
+  SVC --> MANDI
+  SVC --> WX
+```
 
 - `src/app/` — App Router pages (dark liquid-glass landing page on `/`; high-contrast clinical light pages on inner farmer workflows) and API routes (`/api/diagnose`, `/api/assistant`, `/api/mandi`, `/api/weather`, `/api/health`)
 - `src/services/` — Gemini Vision, Krishi Sathi assistant, mandi providers + TTL cache, weather, knowledge grounding, image validation, and Supabase helpers
@@ -133,3 +157,4 @@ See [docs/DEPLOYMENT_GUIDE.md](docs/DEPLOYMENT_GUIDE.md) for full details.
 ## License
 
 MIT — see [LICENSE](LICENSE).
+
